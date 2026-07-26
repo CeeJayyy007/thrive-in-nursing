@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Thrive In Nursing, prototype</title>
+<meta name="description" content="Thrive In Nursing pairs mentees, meaning new graduate and early career nurses, with experienced mentors.">
+<link rel="icon" href="./logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..500&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body data-track="mentee">
+
+<!-- ============ LANDING ============ -->
+<div class="screen active" id="s-landing">
+  <nav class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#" onclick="go('s-landing');return false">
+        <span class="logo-mark" role="img" aria-label="Thrive In Nursing logo"></span>
+        <span><b>thrive</b> in nursing</span>
+      </a>
+      <div class="nav-links">
+        <a class="txt" href="#about">About Us</a>
+        <a class="txt" href="#how">How it works</a>
+        <a class="txt" href="#testimonials">Testimonials</a>
+        <button class="txt" onclick="openResources('landing')">Resources</button>
+        <button class="btn primary sm" onclick="go('s-signin')">Sign in</button>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Mentorship for new graduate and early career nurses</span>
+        <h1>No nurse should face their <em>early years</em> alone.</h1>
+        <p class="lead">Thrive In Nursing pairs mentees, meaning new graduate and early career nurses, with experienced mentors. Together they build the confidence and support that keeps nurses in the profession.</p>
+        <div class="cta-row">
+          <button class="btn primary" onclick="startSignup('mentee')">Join as a mentee</button>
+          <button class="btn navy" onclick="startSignup('mentor')">Become a mentor</button>
+        </div>
+      </div>
+      <svg class="connect" viewBox="0 0 540 240" role="img" aria-label="A heartbeat line connecting a mentee to an experienced mentor.">
+        <path class="ecg" d="M120,120 H228 L244,120 L253,92 L266,152 L279,80 L291,120 L300,120 H420"/>
+        <path class="ecg-live" d="M120,120 H228 L244,120 L253,92 L266,152 L279,80 L291,120 L300,120 H420"/>
+        <circle cx="80" cy="120" r="42" fill="#FFFFFF" stroke="#E19A8C" stroke-width="2.5"/>
+        <g stroke="#CB7B6B" stroke-width="2.4" stroke-linecap="round" fill="none">
+          <path d="M80,134 V108"/><path d="M80,116 C70,112 64,104 65,96 C74,96 80,102 80,112"/><path d="M80,120 C90,116 96,108 95,100 C86,100 80,106 80,116"/>
+        </g>
+        <text class="node-label" x="80" y="192" text-anchor="middle">Mentee</text>
+        <text class="node-sub" x="80" y="208" text-anchor="middle">0 to 5 years</text>
+        <circle cx="460" cy="120" r="42" fill="#FFFFFF" stroke="#1B2F52" stroke-width="2.5"/>
+        <path d="M460,138 C447,128 440,120 440,110 C440,103 445,99 451,99 C455,99 458,101 460,104 C462,101 465,99 469,99 C475,99 480,103 480,110 C480,120 473,128 460,138 Z" fill="none" stroke="#1B2F52" stroke-width="2.4" stroke-linejoin="round"/>
+        <text class="node-label" x="460" y="192" text-anchor="middle">Mentor</text>
+        <text class="node-sub" x="460" y="208" text-anchor="middle">6 or more years</text>
+      </svg>
+    </div>
+  </header>
+
+  <section class="about" id="about">
+    <div class="wrap about-grid">
+      <span class="logo-lg" role="img" aria-label="Thrive In Nursing logo"></span>
+      <div>
+        <span class="tag">About us</span>
+        <h2>Support, grow, thrive.</h2>
+        <p>Thrive In Nursing is a student-led initiative built on a simple idea: nurses are far more likely to stay in the profession when they feel supported early on.</p>
+        <p>We connect mentees, meaning new graduate and early career nurses, with experienced mentors, and we share honest, referenced resources on the things that make the early years hard. Our goal is to strengthen retention one relationship at a time.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="matters" id="idea">
+    <div class="wrap">
+      <span class="eyebrow" style="color:var(--rose)">Why this matters</span>
+      <h2>The nursing shortage isn't only about hiring more nurses. It's about keeping the ones we have.</h2>
+      <div class="facts">
+        <div class="fact reveal"><div class="num">1 in 5</div><p>employed nurses are considering leaving their current job.</p><cite>Montreal Economic Institute, 2025</cite></div>
+        <div class="fact reveal"><div class="num">Half</div><p>of Canadian nurses report burnout and have thought about leaving.</p><cite>SpeedStaff, 2024</cite></div>
+        <div class="fact reveal"><div class="num" style="color:var(--olive)">Mentorship</div><p>improves confidence, job satisfaction, and intention to stay among newly graduated nurses.</p><cite>Södergård et al., 2026</cite></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="how">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">How it works</span>
+        <h2>Support that starts on day one.</h2>
+        <p>A simple path from feeling alone on the floor to having someone in your corner.</p>
+      </div>
+      <div class="steps">
+        <div class="step reveal"><div class="idx">Step one</div><h3>Sign up</h3><p>Join as a mentee with 0 to 5 years of experience, or as a mentor with 6 or more.</p></div>
+        <div class="step reveal"><div class="idx">Step two</div><h3>Get matched</h3><p>We pair you with someone whose specialty and experience fit where you are.</p></div>
+        <div class="step reveal"><div class="idx">Step three</div><h3>Stay connected</h3><p>Monthly check-ins, honest conversations, and a space to grow rather than just survive.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section pillars-sec">
+    <div class="wrap">
+      <div class="section-head reveal"><span class="eyebrow">What you'll find</span><h2>More than a match.</h2></div>
+      <div class="pillars">
+        <div class="pillar reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM4 21a8 8 0 0116 0" stroke="#CB7B6B" stroke-width="2" stroke-linecap="round"/></svg></div><div><h3>1-to-1 mentorship</h3><p>A consistent, experienced nurse who understands the early years of practice.</p></div></div>
+        <div class="pillar reveal"><div class="ic" style="background:var(--olive-tint)"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-4.35-7-9a4 4 0 017-2.65A4 4 0 0119 12c0 4.65-7 9-7 9z" stroke="#6E7F52" stroke-width="2" stroke-linejoin="round"/></svg></div><div><h3>Monthly wellness check-ins</h3><p>Regular space to talk through stress and burnout before it builds up.</p></div></div>
+        <div class="pillar reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M21 15a2 2 0 01-2 2H8l-4 4V5a2 2 0 012-2h13a2 2 0 012 2z" stroke="#CB7B6B" stroke-width="2" stroke-linejoin="round"/></svg></div><div><h3>An anonymous check-in</h3><p>Share how you're really feeling. No judgement, just support.</p></div></div>
+        <div class="pillar reveal"><div class="ic" style="background:var(--olive-tint)"><svg viewBox="0 0 24 24" fill="none"><path d="M4 19V5a2 2 0 012-2h12a2 2 0 012 2v14M8 8h8M8 12h8M8 16h5" stroke="#6E7F52" stroke-width="2" stroke-linecap="round"/></svg></div><div><h3>A resource library</h3><p>Referenced reading on transition shock, burnout, and healthy workplaces.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="testimonials">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Testimonials</span>
+        <h2>In their words.</h2>
+        <p>Voices from the nurses this kind of support is built for.</p>
+      </div>
+      <!-- Replace these with real testimonials once you collect them -->
+      <div class="tst">
+        <div class="tcard reveal">
+          <span class="q">&ldquo;</span>
+          <p>Having someone who remembered what year one actually felt like changed everything. I stopped feeling like I was failing.</p>
+          <div class="who"><span class="av" style="background:var(--rose-deep)">MC</span><div><b>Maya</b><span>New graduate nurse</span></div></div>
+        </div>
+        <div class="tcard reveal">
+          <span class="q">&ldquo;</span>
+          <p>I nearly left after my second year. My mentor helped me set boundaries instead of walking away from a job I love.</p>
+          <div class="who"><span class="av" style="background:var(--olive-deep)">JO</span><div><b>Jordan</b><span>Early career nurse</span></div></div>
+        </div>
+        <div class="tcard reveal">
+          <span class="q">&ldquo;</span>
+          <p>Mentoring keeps me connected to why I started. It gives back to me as much as it gives to the nurses I support.</p>
+          <div class="who"><span class="av" style="background:var(--navy)">PR</span><div><b>Priya</b><span>ICU nurse and mentor</span></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="join" style="padding-top:0">
+    <div class="wrap">
+      <div class="join-card">
+        <div class="toggle" role="tablist" aria-label="Choose your track">
+          <button id="tab-mentee" class="on" role="tab" aria-selected="true" onclick="setJoinRole('mentee')">I'm an early career nurse</button>
+          <button id="tab-mentor" role="tab" aria-selected="false" onclick="setJoinRole('mentor')">I'm a mentor</button>
+        </div>
+        <h2 id="join-title">Your early years, with someone beside you.</h2>
+        <p class="jt" id="join-text">Get matched with an experienced nurse who can help you build confidence, navigate the hard days, and remember why you started.</p>
+        <button class="btn track" id="join-btn" onclick="startSignup(joinRole)">Join as a mentee</button>
+        <p class="note">Mentees are nurses in their first five years, whether you qualified last month or four years ago. Follow along on <a href="https://www.instagram.com/thriveinnursing1?igsh=MW5vbzkxcnZyaGRhOA==" target="_blank" rel="noopener">@thriveinnursing1</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <div class="foot-top">
+        <div><span class="foot-logo" role="img" aria-label="Thrive In Nursing logo"></span><div class="foot-brand">thrive in nursing</div><div class="tagline">Support &middot; Grow &middot; Thrive</div></div>
+        <div class="foot-links">
+          <a href="#testimonials">Testimonials</a>
+          <button onclick="openResources('landing')">Resources</button>
+          <a href="https://www.instagram.com/thriveinnursing1?igsh=MW5vbzkxcnZyaGRhOA==" target="_blank" rel="noopener">Instagram</a>
+          <button onclick="go('s-signin')">Sign in</button>
+        </div>
+      </div>
+      <p class="disclosure">A student-led awareness initiative created for NURS 3514. This is a non-functional prototype using fictional data; it is not a clinical or employment service and collects no information. All content is referenced for educational purposes.</p>
+    </div>
+  </footer>
+</div>
+
+<!-- ============ SIGN UP ============ -->
+<div class="screen" id="s-signup">
+  <div class="auth-wrap"><div class="card">
+    <button class="backbtn" onclick="goBack()">&larr; Back</button>
+    <h2>Create your account</h2>
+    <p class="sub">Choose the track that fits where you are in your career.</p>
+    <div class="role-grid">
+      <button class="role" id="role-mentee" onclick="pickRole('mentee')">
+        <span class="rt">Mentee</span><span class="rs">New graduate or early career nurse, 0 to 5 years</span>
+      </button>
+      <button class="role" id="role-mentor" onclick="pickRole('mentor')">
+        <span class="rt">Mentor</span><span class="rs">Experienced nurse, 6 or more years</span>
+      </button>
+    </div>
+    <div class="field"><label for="su-name">Full name</label><input id="su-name" type="text" placeholder="Your name"></div>
+    <div class="field"><label for="su-email">Email</label><input id="su-email" type="email" placeholder="you@example.com"></div>
+    <div class="field"><label for="su-pass">Password</label><input id="su-pass" type="password" placeholder="••••••••"></div>
+    <div class="row-btn">
+      <button class="btn track" onclick="submitSignup()">Continue</button>
+      <button class="linky" onclick="fillDemo()">Use demo account</button>
+      <button class="linky" onclick="go('s-signin')">I already have an account</button>
+    </div>
+    <p style="font-size:.78rem;color:var(--pine-soft);margin-top:18px">Prototype only. No information is stored or sent, and any details work.</p>
+  </div></div>
+</div>
+
+<!-- ============ SIGN IN ============ -->
+<div class="screen" id="s-signin">
+  <div class="auth-wrap"><div class="card">
+    <button class="backbtn" onclick="goBack()">&larr; Back</button>
+    <h2>Welcome back</h2>
+    <p class="sub">Sign in to see your connections.</p>
+    <div class="field"><label for="si-email">Email</label><input id="si-email" type="email" placeholder="you@example.com"></div>
+    <div class="field"><label for="si-pass">Password</label><input id="si-pass" type="password" placeholder="••••••••"></div>
+    <div class="row-btn"><button class="btn track" onclick="loginAs('jordan')">Sign in</button>
+      <button class="linky" onclick="startSignup('mentee')">Create an account</button></div>
+    <p style="font-size:.8rem;font-weight:600;color:var(--pine-soft);margin:24px 0 4px">Or jump straight in as a demo persona</p>
+    <div class="demo-logins">
+      <button class="demo-login" onclick="loginAs('maya')"><b>Maya Chen</b><span>Mentee, new graduate, new member</span></button>
+      <button class="demo-login" onclick="loginAs('jordan')"><b>Jordan Okafor</b><span>Mentee, early career, returning</span></button>
+      <button class="demo-login" onclick="loginAs('priya')"><b>Priya Raman</b><span>Mentor, new member</span></button>
+      <button class="demo-login" onclick="loginAs('david')"><b>David Lund</b><span>Mentor, returning</span></button>
+    </div>
+    <div class="row-btn"><button class="linky" onclick="go('s-landing')">Back to home</button></div>
+  </div></div>
+</div>
+
+<!-- ============ MENTEE ONBOARDING ============ -->
+<div class="screen" id="s-onb-mentee">
+  <div class="auth-wrap"><div class="card">
+    <button class="backbtn" onclick="goBack()">&larr; Back</button>
+    <div class="progress"><div class="dot on" id="mne-d1"></div><div class="dot" id="mne-d2"></div><div class="dot" id="mne-d3"></div></div>
+    <div class="ob-step active" id="mne-1">
+      <h2>Where are you right now?</h2>
+      <p class="sub">This helps us match you with the right mentor.</p>
+      <div class="chips" id="mne-stage">
+        <button class="chip" onclick="single(this,'mne-stage')">Student or final placement</button>
+        <button class="chip" onclick="single(this,'mne-stage')">First year</button>
+        <button class="chip" onclick="single(this,'mne-stage')">1 to 3 years</button>
+        <button class="chip" onclick="single(this,'mne-stage')">3 to 5 years</button>
+      </div>
+      <div class="row-btn"><button class="btn track" onclick="obStep('mne',2)">Continue</button></div>
+    </div>
+    <div class="ob-step" id="mne-2">
+      <h2>What would help most?</h2>
+      <p class="sub">Choose as many as you like.</p>
+      <div class="chips" id="mne-goals">
+        <button class="chip" onclick="multi(this)">Clinical confidence</button>
+        <button class="chip" onclick="multi(this)">Time management</button>
+        <button class="chip" onclick="multi(this)">Burnout and stress</button>
+        <button class="chip" onclick="multi(this)">Communication</button>
+        <button class="chip" onclick="multi(this)">Night shifts</button>
+        <button class="chip" onclick="multi(this)">Career direction</button>
+      </div>
+      <div class="row-btn"><button class="btn track" onclick="obStep('mne',3)">Continue</button><button class="linky" onclick="obStep('mne',1)">Back</button></div>
+    </div>
+    <div class="ob-step" id="mne-3">
+      <h2>How often would you like to connect?</h2>
+      <p class="sub">You can change this any time.</p>
+      <div class="chips" id="mne-freq">
+        <button class="chip" onclick="single(this,'mne-freq')">Weekly</button>
+        <button class="chip" onclick="single(this,'mne-freq')">Biweekly</button>
+        <button class="chip" onclick="single(this,'mne-freq')">Monthly</button>
+      </div>
+      <div class="row-btn"><button class="btn track" onclick="finishOnboarding('mentee')">Find my matches</button><button class="linky" onclick="obStep('mne',2)">Back</button></div>
+    </div>
+  </div></div>
+</div>
+
+<!-- ============ MENTOR ONBOARDING ============ -->
+<div class="screen" id="s-onb-mentor">
+  <div class="auth-wrap"><div class="card">
+    <button class="backbtn" onclick="goBack()">&larr; Back</button>
+    <div class="progress"><div class="dot on" id="mno-d1"></div><div class="dot" id="mno-d2"></div><div class="dot" id="mno-d3"></div></div>
+    <div class="ob-step active" id="mno-1">
+      <h2>How many years have you been practising?</h2>
+      <p class="sub">Mentors join with six or more years of experience.</p>
+      <div class="chips" id="mno-years">
+        <button class="chip" onclick="single(this,'mno-years')">6 to 10 years</button>
+        <button class="chip" onclick="single(this,'mno-years')">11 to 15 years</button>
+        <button class="chip" onclick="single(this,'mno-years')">16 to 20 years</button>
+        <button class="chip" onclick="single(this,'mno-years')">20+ years</button>
+      </div>
+      <div class="row-btn"><button class="btn track" onclick="obStep('mno',2)">Continue</button></div>
+    </div>
+    <div class="ob-step" id="mno-2">
+      <h2>Where do you practise?</h2>
+      <p class="sub">Select your main area.</p>
+      <div class="chips" id="mno-spec">
+        <button class="chip" onclick="single(this,'mno-spec')">Med-surg</button>
+        <button class="chip" onclick="single(this,'mno-spec')">ICU</button>
+        <button class="chip" onclick="single(this,'mno-spec')">Emergency</button>
+        <button class="chip" onclick="single(this,'mno-spec')">Paediatrics</button>
+        <button class="chip" onclick="single(this,'mno-spec')">Long-term care</button>
+        <button class="chip" onclick="single(this,'mno-spec')">Mental health</button>
+      </div>
+      <div class="row-btn"><button class="btn track" onclick="obStep('mno',3)">Continue</button><button class="linky" onclick="obStep('mno',1)">Back</button></div>
+    </div>
+    <div class="ob-step" id="mno-3">
+      <h2>How many mentees can you take?</h2>
+      <p class="sub">Start small. You can adjust later.</p>
+      <div class="chips" id="mno-cap">
+        <button class="chip" onclick="single(this,'mno-cap')">1</button>
+        <button class="chip" onclick="single(this,'mno-cap')">2</button>
+        <button class="chip" onclick="single(this,'mno-cap')">3</button>
+      </div>
+      <div class="field" style="margin-top:16px"><label for="mno-blurb">What can you help with?</label>
+        <textarea id="mno-blurb" rows="3" placeholder="A sentence or two about how you like to support new nurses."></textarea></div>
+      <div class="row-btn"><button class="btn track" onclick="finishOnboarding('mentor')">Go to my dashboard</button><button class="linky" onclick="obStep('mno',2)">Back</button></div>
+    </div>
+  </div></div>
+</div>
+
+<!-- ============ APP SHELL ============ -->
+<div class="screen" id="s-app">
+  <div class="demo-bar">
+    <div class="wrap">
+      <span><b>Demo mode.</b> Switch persona to explore each journey.</span>
+      <div class="persona-btns" id="persona-btns"></div>
+      <button class="pbtn" onclick="resetDemo()">Reset demo</button>
+    </div>
+  </div>
+  <nav class="appnav">
+    <div class="wrap appnav-inner">
+      <div class="brand">
+        <span class="logo-mark" role="img" aria-label="Thrive In Nursing logo"></span>
+        <span><b>thrive</b> in nursing</span>
+      </div>
+      <div class="appnav-right">
+        <button onclick="showDash()">Dashboard</button>
+        <button onclick="openResources('app')">Resources</button>
+        <button onclick="signOut()">Sign out</button>
+        <div class="avatar" id="app-avatar">M</div>
+      </div>
+    </div>
+  </nav>
+  <div class="banner">Prototype with fictional data. This is not a real service, and nothing you enter is stored or sent.</div>
+  <div class="app-body"><div class="wrap" id="app-content"></div></div>
+</div>
+
+<!-- ============ RESOURCES ============ -->
+<div class="screen" id="s-resources">
+  <div id="res-chrome"></div>
+  <div class="app-body"><div class="wrap">
+    <div class="page-head">
+      <h1>Resources</h1>
+      <p>Plain language reading on what makes the early years hard, and what helps.</p>
+    </div>
+    <div class="note-line">These are educational resources drawn from published literature. They are not clinical advice or crisis support. If you are struggling, please reach out to your occupational health service, your union, or a health professional.</div>
+    <div class="filters" id="res-filters"></div>
+    <div class="rgrid" id="res-grid"></div>
+    <div style="margin-top:28px"><button class="btn ghost" id="res-back" onclick="go('s-landing')">Back</button></div>
+  </div></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+export const MENTORS = [
+  {id:"priya", name:"Priya Raman", init:"PR", years:12, spec:"ICU", freq:"Biweekly", blurb:"I started on med-surg and moved to ICU after four years. I'm happy to talk through clinical reasoning, or just the days that shake your confidence.", why:"Also started on med-surg · Biweekly availability"},
+  {id:"david", name:"David Lund", init:"DL", years:18, spec:"Emergency", freq:"Monthly", blurb:"Eighteen years in emergency. I care most about helping newer nurses set boundaries early so the job stays sustainable.", why:"Strong match for time management · Monthly"},
+  {id:"amara", name:"Amara Osei", init:"AO", years:9, spec:"Med-surg", freq:"Weekly", blurb:"Charge nurse on a busy med-surg unit. I remember my first year vividly and I don't sugar-coat it.", why:"Same unit type as you · Weekly availability"},
+  {id:"rosa", name:"Rosa Delgado", init:"RD", years:22, spec:"Long-term care", freq:"Monthly", blurb:"Twenty-two years in long-term care. I mentor around communication with families and finding meaning in the work.", why:"Deep experience · Communication focus"},
+  {id:"ben", name:"Ben Whitfield", init:"BW", years:7, spec:"Paediatrics", freq:"Biweekly", blurb:"Paeds nurse, seven years in. Close enough to my own transition to remember what actually helped.", why:"Recent transition experience · Biweekly"},
+  {id:"nadia", name:"Nadia Hassan", init:"NH", years:15, spec:"Mental health", freq:"Biweekly", blurb:"Mental health nursing for fifteen years. I focus on burnout, boundaries, and staying well in a demanding profession.", why:"Burnout and wellbeing focus · Biweekly"}
+]

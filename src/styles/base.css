@@ -1,0 +1,38 @@
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--cream);color:var(--pine);font-family:"Figtree",system-ui,-apple-system,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3{font-family:"Fraunces",Georgia,serif;font-weight:500;line-height:1.15;letter-spacing:-.01em}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 28px}
+.narrow{max-width:720px;margin:0 auto;padding:0 24px}
+.eyebrow{font-size:.72rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--track)}
+:focus-visible{outline:2.5px solid var(--pulse);outline-offset:3px;border-radius:4px}
+.screen{display:none}
+.screen.active{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 22px;border-radius:999px;
+  font-weight:600;font-size:.95rem;border:1.6px solid var(--pine);cursor:pointer;background:transparent;color:var(--pine);
+  transition:transform .18s ease,background .18s ease,color .18s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn.primary{background:var(--pine);color:var(--cream)}
+.btn.track{background:var(--track);border-color:var(--track);color:#fff}
+.btn.ghost:hover{background:var(--pine);color:var(--cream)}
+.btn.olive{background:var(--olive-deep);border-color:var(--olive-deep);color:#fff}
+.btn.navy{background:var(--navy);border-color:var(--navy);color:#fff}
+.btn.sm{padding:8px 16px;font-size:.86rem}
+.btn:disabled{opacity:.5;cursor:default;transform:none}
+
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+
+.toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(120%);background:var(--pine);color:var(--cream);
+  padding:13px 24px;border-radius:999px;font-size:.9rem;font-weight:500;z-index:200;transition:transform .35s ease;box-shadow:var(--shadow)}
+.toast.show{transform:translateX(-50%) translateY(0)}
+
+/* Logo mark, extracted from the inline base64 payload in the original file. */
+.logo-mark,.logo-lg,.foot-logo{background-image:url('/logo.jpg');background-size:cover;background-position:center;background-color:#fff;border-radius:50%;flex:none;display:inline-block}
+.brand .logo-mark{width:32px;height:32px}
+.logo-lg{width:190px;height:190px;box-shadow:var(--shadow)}
+.foot-logo{width:44px;height:44px;margin-bottom:12px}

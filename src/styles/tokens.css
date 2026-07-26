@@ -1,0 +1,16 @@
+:root{
+  --cream:#FAF6F0; --surface:#FFFFFF; --peach:#F3E7DA;
+  --pine:#22423B; --pine-soft:#546A63;
+  --navy:#1B2F52; --navy-soft:#4A6288;
+  --rose:#E19A8C; --rose-deep:#CB7B6B;
+  --olive:#A3B18A; --olive-deep:#6E7F52; --olive-tint:#EDF1E4;
+  --line:#E7DACB; --pulse:#EF6650;
+  --track:var(--rose-deep); --track-tint:#FBEDE8;
+  --shadow:0 18px 40px -24px rgba(34,66,59,.35);
+
+  /* Fluid spacing scale, used by responsive.css to keep gutters and card
+     padding proportional instead of fixed. */
+  --gutter:clamp(16px,5vw,28px);
+  --card-pad:clamp(20px,5vw,36px);
+}
+body[data-track="mentor"]{ --track:var(--navy); --track-tint:#E8EDF5; }

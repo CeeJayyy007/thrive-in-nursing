@@ -1,0 +1,81 @@
+.nav{position:sticky;top:0;z-index:60;background:rgba(250,246,240,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:66px}
+.brand{display:flex;align-items:center;gap:9px;font-size:1.1rem}
+.brand svg{width:22px;height:22px;flex:none}
+.brand b{font-family:"Fraunces",serif;font-style:italic;font-weight:600}
+.brand span{color:var(--pine-soft);font-weight:500}
+.nav-links{display:flex;align-items:center;gap:24px;font-size:.93rem;font-weight:500}
+.nav-links a.txt,.nav-links button.txt{color:var(--pine-soft);background:none;border:none;cursor:pointer;font-size:.93rem;font-weight:500}
+.nav-links a.txt:hover,.nav-links button.txt:hover{color:var(--pine)}
+
+.hero{padding:70px 0 60px}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:50px;align-items:center}
+.hero h1{font-size:clamp(2.3rem,5vw,3.6rem);margin:16px 0 18px}
+.hero h1 em{font-style:italic;color:var(--rose-deep)}
+.hero p.lead{font-size:1.12rem;color:var(--pine-soft);max-width:34ch;margin-bottom:28px}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px}
+.connect{width:100%;height:auto;display:block;filter:drop-shadow(var(--shadow))}
+.ecg{fill:none;stroke:var(--line);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.ecg-live{fill:none;stroke:var(--pulse);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;
+  stroke-dasharray:660;stroke-dashoffset:660;animation:draw 3.6s ease-in-out infinite}
+@keyframes draw{0%{stroke-dashoffset:660}45%{stroke-dashoffset:0}58%{stroke-dashoffset:0}100%{stroke-dashoffset:-660}}
+.node-label{font-family:"Figtree",sans-serif;font-weight:600;font-size:14px;fill:var(--pine)}
+.node-sub{font-family:"Figtree",sans-serif;font-weight:500;font-size:11px;fill:var(--pine-soft)}
+
+.about{padding:64px 0 8px}
+.about-grid{display:grid;grid-template-columns:190px 1fr;gap:44px;align-items:center}
+.about h2{font-size:clamp(1.7rem,3.4vw,2.4rem);margin-bottom:14px}
+.about p{color:var(--pine-soft);font-size:1.05rem;margin-bottom:12px}
+.about .tag{letter-spacing:.2em;text-transform:uppercase;font-size:.72rem;color:var(--olive-deep);font-weight:700}
+
+.matters{background:var(--pine);color:var(--cream);padding:54px 0}
+.matters .eyebrow{color:var(--rose)}
+.matters h2{font-size:clamp(1.45rem,3vw,2rem);color:var(--cream);max-width:26ch;margin:12px 0 32px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.fact .num{font-family:"Fraunces",serif;font-size:2.4rem;color:var(--rose);line-height:1}
+.fact p{font-size:.94rem;color:#D9E4E0;margin-top:8px}
+.fact cite{display:block;font-size:.74rem;color:#8FA8A1;font-style:normal;margin-top:8px}
+
+.section{padding:66px 0}
+.section-head{max-width:46ch;margin-bottom:38px}
+.section-head h2{font-size:clamp(1.7rem,3.4vw,2.4rem);margin:10px 0}
+.section-head p{color:var(--pine-soft);font-size:1.02rem}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.step{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--olive);border-radius:20px;padding:26px 22px}
+.step .idx{font-family:"Fraunces",serif;font-size:.98rem;color:var(--olive-deep);margin-bottom:12px}
+.step h3{font-size:1.15rem;margin-bottom:6px}
+.step p{font-size:.93rem;color:var(--pine-soft)}
+
+.pillars-sec{background:var(--peach)}
+.pillars{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.pillar{background:var(--surface);border-radius:20px;padding:24px;display:flex;gap:15px;align-items:flex-start}
+.pillar .ic{width:42px;height:42px;flex:none;border-radius:12px;background:var(--peach);display:grid;place-items:center}
+.pillar .ic svg{width:21px;height:21px}
+.pillar h3{font-size:1.08rem;margin-bottom:4px}
+.pillar p{font-size:.91rem;color:var(--pine-soft)}
+
+.tst{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.tcard{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:26px;display:flex;flex-direction:column}
+.tcard .q{font-family:"Fraunces",serif;font-size:2.2rem;line-height:.6;color:var(--olive);margin-bottom:10px}
+.tcard p{font-size:.97rem;color:var(--pine);line-height:1.6;margin-bottom:18px;flex:1}
+.tcard .who{display:flex;align-items:center;gap:11px}
+.tcard .who .av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:600;font-size:.78rem;flex:none}
+.tcard .who b{font-size:.9rem;display:block;line-height:1.2}
+.tcard .who span{font-size:.8rem;color:var(--pine-soft)}
+
+.join-card{background:var(--surface);border:1px solid var(--line);border-radius:26px;padding:44px;box-shadow:var(--shadow);max-width:660px;margin:0 auto;text-align:center}
+.toggle{display:inline-flex;background:var(--peach);border-radius:999px;padding:5px;margin-bottom:24px;flex-wrap:wrap;justify-content:center;gap:4px}
+.toggle button{border:none;background:transparent;cursor:pointer;font-family:inherit;padding:9px 18px;border-radius:999px;font-weight:600;font-size:.9rem;color:var(--pine-soft);transition:all .2s ease}
+.toggle button.on{background:var(--track);color:#fff}
+.join-card h2{font-size:clamp(1.55rem,3.4vw,2.1rem);margin-bottom:12px}
+.join-card p.jt{color:var(--pine-soft);max-width:46ch;margin:0 auto 24px;font-size:1rem}
+.join-card .note{margin-top:20px;font-size:.85rem;color:var(--pine-soft)}
+.join-card .note a{color:var(--track);font-weight:600;text-decoration:underline;text-underline-offset:2px}
+
+footer{background:var(--pine);color:var(--cream);padding:52px 0 38px}
+.foot-top{display:flex;justify-content:space-between;align-items:flex-end;gap:28px;flex-wrap:wrap}
+.foot-brand{font-family:"Fraunces",serif;font-style:italic;font-size:1.45rem}
+.tagline{letter-spacing:.22em;text-transform:uppercase;font-size:.7rem;color:var(--olive);margin-top:6px}
+.foot-links{display:flex;gap:20px;font-size:.9rem;font-weight:500}
+.foot-links a,.foot-links button{color:#CBDAD5;background:none;border:none;cursor:pointer;font-size:.9rem;font-weight:500;font-family:inherit}
+.disclosure{border-top:1px solid rgba(255,255,255,.14);margin-top:30px;padding-top:18px;font-size:.8rem;color:#8FA8A1;max-width:62ch}

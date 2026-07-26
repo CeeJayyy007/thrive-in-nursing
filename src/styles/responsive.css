@@ -1,0 +1,146 @@
+/* ============================================================
+   RESPONSIVE LAYER
+   Imported last so it wins the cascade. Holds every media query
+   from the original single-file prototype, plus fixes for the
+   places where fixed pixel widths overflowed small screens.
+   ============================================================ */
+
+/* ---------- 1. Fluid gutters and card padding ----------
+   The original used a flat 28px gutter and 36/44px card padding at every
+   size, which left very little content width on a 360px phone. These are
+   the single highest-impact change: they reclaim ~24px of width, which on
+   its own resolves several of the overflow cases below. */
+.wrap{padding:0 var(--gutter)}
+.card{padding:var(--card-pad)}
+.join-card{padding:clamp(24px,5vw,44px)}
+.ucard{padding:clamp(16px,4vw,20px)}
+.rcard{padding:clamp(18px,4vw,22px)}
+
+/* Fluid section rhythm so vertical space compresses with horizontal. */
+.hero{padding:clamp(40px,8vw,70px) 0 clamp(36px,6vw,60px)}
+.section{padding:clamp(44px,8vw,66px) 0}
+.matters{padding:clamp(40px,7vw,54px) 0}
+.about{padding:clamp(44px,7vw,64px) 0 8px}
+.app-body{padding:clamp(22px,5vw,34px) 0 clamp(48px,8vw,70px)}
+.page-head h1{font-size:clamp(1.5rem,5vw,1.9rem)}
+.card h2{font-size:clamp(1.4rem,5vw,1.75rem)}
+
+/* ---------- 2. Grid collapses (carried over from the original) ---------- */
+@media(max-width:860px){
+  .hero-grid{grid-template-columns:1fr;gap:36px}
+  .connect{max-width:430px;margin:0 auto}
+}
+@media(max-width:720px){
+  .facts{grid-template-columns:1fr;gap:22px}
+  .steps{grid-template-columns:1fr}
+  .tst{grid-template-columns:1fr}
+  .about-grid{grid-template-columns:1fr;text-align:center;gap:24px}
+  .about .logo-lg{margin:0 auto}
+}
+@media(max-width:640px){
+  .pillars{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+  .role-grid{grid-template-columns:1fr}
+  .demo-logins{grid-template-columns:1fr}
+}
+
+/* ---------- 3. Resource grid overflow ----------
+   minmax(300px,1fr) is wider than the container below ~360px viewport,
+   which forced a horizontal overflow that body{overflow-x:hidden} then
+   silently clipped. min() caps the track at the available width. */
+.rgrid{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}
+
+/* ---------- 4. Landing nav ----------
+   The original hid all four text links below 760px with no replacement,
+   so About / How it works / Testimonials / Resources were unreachable from
+   the landing page on a phone. Instead of hiding them, the link row wraps
+   onto its own line beneath the brand and Sign in stays pinned right. */
+@media(max-width:760px){
+  /* Two stacked rows make this ~125px tall. Sticking that to the top would
+     cost 16% of a phone viewport for the whole scroll, so the landing nav
+     releases on mobile — Resources and Sign in are both repeated in the
+     footer, and the join card carries the CTA. */
+  .nav{position:static}
+  /* padding-block, not `padding`, or the shorthand resets .wrap's gutter
+     to 0 and the links sit flush against the screen edge. */
+  .nav-inner{height:auto;min-height:58px;flex-wrap:wrap;padding-block:10px;column-gap:12px;row-gap:10px}
+  .brand{order:1}
+  .nav-links{order:3;width:100%;flex-wrap:wrap;gap:10px 16px;justify-content:flex-start}
+  .nav-links a.txt,.nav-links button.txt{font-size:.85rem}
+  .nav-links .btn.primary{margin-left:auto}
+}
+@media(max-width:420px){
+  .nav-links{gap:8px 12px}
+  .nav-links a.txt,.nav-links button.txt{font-size:.8rem}
+  .brand{font-size:1rem}
+}
+
+/* ---------- 5. App nav ----------
+   Dashboard + Resources + Sign out + avatar needs ~260px of the ~328px
+   available on a 360px screen once the brand is placed. The original had
+   no media query here at all, so Sign out was clipped off-screen. */
+@media(max-width:600px){
+  /* padding-block so .wrap's horizontal gutter survives. */
+  .appnav-inner{height:auto;flex-wrap:wrap;padding-block:9px;row-gap:8px}
+  .brand{order:1}
+  .appnav-right{order:3;width:100%;justify-content:space-between;gap:8px;font-size:.85rem}
+  .appnav-right button{font-size:.85rem}
+  .avatar{width:30px;height:30px;font-size:.76rem}
+}
+
+/* ---------- 6. Check-in rating scale ----------
+   Five 56px buttons plus four 10px gaps is a 320px hard minimum. Inside a
+   card inside a wrap that left roughly 232px on a 360px phone, so the
+   fifth button was cut off. Sized fluidly instead, with the labels
+   constrained to the same width so they stay aligned to the ends. */
+.scale{gap:clamp(6px,2vw,10px)}
+.sbtn{width:clamp(44px,16vw,56px);height:clamp(44px,16vw,56px);font-size:clamp(1rem,3.5vw,1.15rem)}
+.scale-labels{width:min(360px,100%)}
+
+/* ---------- 7. Footer links ----------
+   .foot-top wrapped but the link row itself did not, so four items sat on
+   one unbreakable line. */
+.foot-links{flex-wrap:wrap;gap:12px 20px}
+
+/* ---------- 8. Message thread ---------- */
+@media(max-width:560px){
+  .msg{max-width:88%}
+  .msgs{padding:16px;max-height:min(420px,55vh)}
+  .thread-head,.replies{padding:14px 16px}
+}
+
+/* ---------- 9. Touch targets ----------
+   .pbtn was ~24px tall and .linky had no padding at all. WCAG 2.5.8 asks
+   for 24px minimum; 44px is the practical target on a phone. Scoped to
+   coarse pointers so desktop density is untouched. */
+@media(pointer:coarse){
+  .pbtn{padding:7px 14px}
+  .linky{padding:6px 2px;min-height:32px}
+  .foot-links a,.foot-links button{padding:4px 0;min-height:32px;display:inline-flex;align-items:center}
+  .backbtn{min-height:36px}
+  .chip{padding:11px 16px}
+}
+
+/* ---------- 10. Sticky hover ----------
+   translateY and colour-swap hovers latch on after a tap on touch devices
+   and stay stuck until the next tap elsewhere. */
+@media(hover:none){
+  .btn:hover{transform:none}
+  .btn.ghost:hover{background:transparent;color:var(--pine)}
+  .chip:hover{border-color:var(--line)}
+  .role:hover{border-color:var(--line)}
+  .demo-login:hover{border-color:var(--line)}
+  .sbtn:hover{border-color:var(--line)}
+  .nav-links a.txt:hover,.nav-links button.txt:hover{color:var(--pine-soft)}
+  .appnav-right button:hover{color:#B9C6DC}
+  .backbtn:hover{color:var(--pine-soft)}
+}
+
+/* ---------- 11. Reduced motion (carried over from the original) ---------- */
+@media(prefers-reduced-motion:reduce){
+  .ecg-live{animation:none;stroke-dashoffset:0}
+  .reveal{transition:none;opacity:1;transform:none}
+  .screen.active{animation:none}
+  html{scroll-behavior:auto}
+}
